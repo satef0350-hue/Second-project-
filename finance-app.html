@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>المساعد المالي الشخصي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap');
+
+:root{
+  --bg:#F4F4FC;
+  --card:#FFFFFF;
+  --ink:#211F3D;
+  --muted:#6E7191;
+  --primary:#4338CA;
+  --primary-deep:#332BA0;
+  --primary-tint:#EEEEFC;
+  --green:#0EA894;
+  --green-deep:#0B8A79;
+  --red:#DC2626;
+  --red-deep:#B91C1C;
+  --amber:#F59E0B;
+  --line:#E7E7F3;
+  --shadow: 0 2px 10px rgba(46,41,120,0.06), 0 1px 2px rgba(46,41,120,0.05);
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 15% 0%, #E7E5FC 0%, transparent 45%),
+    radial-gradient(circle at 100% 10%, #E1FBF6 0%, transparent 40%),
+    var(--bg);
+  min-height:100vh;
+  font-family:'Tajawal', sans-serif;
+  color:var(--ink);
+  direction:rtl;
+  padding-bottom:48px;
+}
+
+.wrap{
+  max-width:520px;
+  margin:0 auto;
+  padding:20px 16px 8px;
+}
+
+/* Header */
+.hero{
+  text-align:center;
+  padding:18px 10px 26px;
+}
+.hero .coin{
+  font-size:38px;
+  display:inline-block;
+  animation:sway 3.2s ease-in-out infinite;
+}
+@keyframes sway{
+  0%,100%{transform:rotate(-6deg);}
+  50%{transform:rotate(6deg);}
+}
+.hero h1{
+  font-family:'Cairo',sans-serif;
+  font-weight:800;
+  font-size:26px;
+  color:var(--primary-deep);
+  margin:6px 0 4px;
+}
+.hero p{
+  color:var(--muted);
+  font-size:13.5px;
+  margin:0;
+}
+
+/* Cards */
+.card{
+  background:var(--card);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:20px 18px;
+  margin-bottom:16px;
+  border:1px solid rgba(67,56,202,0.05);
+}
+.card h2{
+  font-family:'Cairo',sans-serif;
+  font-weight:700;
+  font-size:18px;
+  color:var(--primary);
+  margin:0 0 4px;
+}
+.rule{
+  height:3px;
+  width:52px;
+  background:linear-gradient(90deg,var(--primary),var(--green));
+  border-radius:4px;
+  margin:0 0 16px;
+}
+
+label{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin:14px 0 6px;
+  font-weight:700;
+}
+label:first-of-type{margin-top:0;}
+
+input[type=text], input[type=number], select{
+  width:100%;
+  padding:13px 14px;
+  border-radius:12px;
+  border:1.5px solid var(--line);
+  background:#FBFBFE;
+  font-family:'Tajawal',sans-serif;
+  font-size:15px;
+  color:var(--ink);
+  outline:none;
+  transition:border-color .15s, background .15s;
+  appearance:none;
+  -webkit-appearance:none;
+}
+input::placeholder{color:#A9ABC7;}
+input:focus, select:focus{
+  border-color:var(--primary);
+  background:#fff;
+}
+select{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' stroke='%236E7191' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;
+  background-position:left 14px center;
+  padding-left:36px;
+}
+
+.btn{
+  width:100%;
+  border:none;
+  border-radius:12px;
+  padding:14px;
+  font-family:'Cairo',sans-serif;
+  font-weight:700;
+  font-size:15.5px;
+  cursor:pointer;
+  transition:transform .08s, filter .15s;
+  color:#fff;
+}
+.btn:active{transform:scale(0.98);}
+.btn-primary{background:linear-gradient(180deg,var(--primary),var(--primary-deep));}
+.btn-green{background:linear-gradient(180deg,var(--green),var(--green-deep)); margin-top:18px;}
+.btn-red{background:linear-gradient(180deg,var(--red),var(--red-deep));}
+.btn-outline{
+  background:var(--primary-tint);
+  color:var(--primary);
+  font-weight:700;
+}
+
+/* Balance jars */
+.balances{
+  display:flex;
+  gap:12px;
+  margin-bottom:16px;
+}
+.jar{
+  flex:1;
+  background:var(--card);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:16px 14px;
+  text-align:center;
+}
+.jar .lbl{
+  font-size:12.5px;
+  color:var(--muted);
+  font-weight:700;
+  margin-bottom:8px;
+}
+.jar .amt{
+  font-family:'Cairo',sans-serif;
+  font-weight:800;
+  font-size:19px;
+  margin-bottom:10px;
+}
+.jar .amt.neg{color:var(--red);}
+.jar .amt.pos{color:var(--ink);}
+.track{
+  height:9px;
+  border-radius:6px;
+  background:var(--line);
+  overflow:hidden;
+}
+.fill{
+  height:100%;
+  border-radius:6px;
+  transition:width .4s ease;
+}
+.fill.acct-a{background:linear-gradient(90deg,var(--primary),#7C6FF0);}
+.fill.acct-b{background:linear-gradient(90deg,var(--green),#4FD8C4);}
+
+/* Category chips */
+.cats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:6px;
+}
+.chip{
+  border:1.5px solid var(--line);
+  background:#FBFBFE;
+  border-radius:12px;
+  padding:10px 8px;
+  text-align:center;
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+  cursor:pointer;
+  user-select:none;
+  transition:border-color .12s, background .12s;
+}
+.chip .ic{display:block; font-size:18px; margin-bottom:3px;}
+.chip.sel{
+  border-color:var(--amber);
+  background:#FFF7E8;
+  color:#92600A;
+}
+
+/* Expense list */
+.exp-empty{
+  text-align:center;
+  color:var(--muted);
+  font-size:13.5px;
+  padding:22px 6px;
+}
+.exp-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 4px;
+  border-bottom:1px solid var(--line);
+}
+.exp-item:last-child{border-bottom:none;}
+.exp-ic{
+  width:38px; height:38px;
+  border-radius:10px;
+  background:var(--primary-tint);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+  flex-shrink:0;
+}
+.exp-mid{flex:1; min-width:0;}
+.exp-name{font-weight:700; font-size:14.5px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.exp-meta{font-size:11.5px; color:var(--muted); margin-top:2px;}
+.exp-amt{font-family:'Cairo',sans-serif; font-weight:800; font-size:15px; color:var(--ink); white-space:nowrap;}
+.exp-del{
+  border:none; background:#FDECEC; color:var(--red);
+  width:32px; height:32px; border-radius:9px;
+  font-size:15px; cursor:pointer; flex-shrink:0;
+}
+
+/* Archive */
+.arch-item{
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  margin-bottom:10px;
+  overflow:hidden;
+}
+.arch-head{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 16px;
+  cursor:pointer;
+  background:#FBFBFE;
+}
+.arch-head .m{font-weight:700; font-family:'Cairo',sans-serif; font-size:14.5px;}
+.arch-head .t{font-size:12.5px; color:var(--muted);}
+.arch-body{
+  padding:0 16px 14px;
+  display:none;
+}
+.arch-body.open{display:block;}
+.arch-row{
+  display:flex; justify-content:space-between;
+  font-size:13px; padding:7px 0;
+  border-bottom:1px dashed var(--line);
+}
+.arch-row:last-child{border-bottom:none;}
+
+.hint{
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+  margin-top:6px;
+}
+.toast{
+  position:fixed;
+  bottom:22px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--ink); color:#fff;
+  padding:11px 20px; border-radius:30px;
+  font-size:13.5px; font-weight:700;
+  opacity:0; pointer-events:none;
+  transition:opacity .25s, transform .25s;
+  z-index:50;
+  box-shadow:0 8px 24px rgba(0,0,0,0.2);
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="coin">💰</span>
+    <h1>المساعد المالي الشخصي</h1>
+    <p id="monthLabel">إدارة مصروفات الشهر بذكاء وبساطة</p>
+  </div>
+
+  <!-- Settings -->
+  <div class="card">
+    <h2>إعدادات الشهر والحسابات</h2>
+    <div class="rule"></div>
+
+    <label>الراتب الأساسي للشهر</label>
+    <input type="number" id="salaryInput" placeholder="مثلاً: 10000" inputmode="decimal">
+
+    <label>رصيد الحساب الثاني (اختياري)</label>
+    <input type="number" id="secondaryInput" placeholder="مثلاً: 2000" inputmode="decimal">
+
+    <button class="btn btn-primary" style="margin-top:18px" onclick="saveSettings()">حفظ التعديلات</button>
+  </div>
+
+  <!-- Balances -->
+  <div class="balances">
+    <div class="jar">
+      <div class="lbl">المتبقي من الراتب</div>
+      <div class="amt" id="remainPrimary">0 ج.م</div>
+      <div class="track"><div class="fill acct-a" id="barPrimary" style="width:100%"></div></div>
+    </div>
+    <div class="jar">
+      <div class="lbl">متبقي الحساب الثاني</div>
+      <div class="amt" id="remainSecondary">0 ج.م</div>
+      <div class="track"><div class="fill acct-b" id="barSecondary" style="width:100%"></div></div>
+    </div>
+  </div>
+
+  <!-- New expense -->
+  <div class="card">
+    <h2>تسجيل مصروف جديد</h2>
+    <div class="rule"></div>
+
+    <label>اسم المصروف</label>
+    <input type="text" id="nameInput" placeholder="مثلاً: علاج، بلاش، قسط جمعية">
+
+    <label>المبلغ</label>
+    <input type="number" id="amountInput" placeholder="المبلغ" inputmode="decimal">
+
+    <label>خصم من</label>
+    <select id="accountInput">
+      <option value="primary">الراتب الأساسي</option>
+      <option value="secondary">الحساب الثاني</option>
+    </select>
+
+    <label>التصنيف</label>
+    <div class="cats" id="catGrid"></div>
+
+    <button class="btn btn-green" onclick="addExpense()">إضافة المصروف</button>
+  </div>
+
+  <!-- Expense log -->
+  <div class="card">
+    <h2>سجل المصروفات لهذا الشهر</h2>
+    <div class="rule"></div>
+    <div id="expenseList"></div>
+  </div>
+
+  <button class="btn btn-red" onclick="endMonth()">إنهاء الشهر وترحيل الأرشيف</button>
+  <div class="hint">هيتم حفظ مصروفات الشهر الحالي في الأرشيف وبدء شهر جديد بنفس إعدادات الحسابات</div>
+
+  <!-- Archive -->
+  <div class="card" style="margin-top:20px">
+    <h2>أرشيف الشهور السابقة</h2>
+    <div class="rule"></div>
+    <div id="archiveList"><div class="exp-empty">لسه مفيش شهور متأرشفة</div></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CATEGORIES = [
+  {key:'home', label:'أدوات منزلية ومعيشة', icon:'🏠'},
+  {key:'transport', label:'مواصلات', icon:'🚗'},
+  {key:'outings', label:'خروجات', icon:'🎉'},
+  {key:'care', label:'سكين كير وأدوات تجميل', icon:'💄'},
+  {key:'medicine', label:'أدوية وعلاج', icon:'💊'},
+  {key:'debts', label:'ديون وجمعيات', icon:'🤝'},
+  {key:'loan', label:'سلف للغير', icon:'💸'},
+  {key:'devices', label:'أجهزة ومشتريات كبرى', icon:'📱'},
+  {key:'other', label:'أخرى', icon:'📦'},
+];
+
+let state = {
+  salary: 0,
+  secondaryBalance: 0,
+  expenses: [], // {id,name,amount,account,category}
+  archive: []   // {label,salary,secondaryBalance,expenses,savedAt}
+};
+let selectedCategory = CATEGORIES[0].key;
+
+const STORAGE_KEY = 'finance-app-state';
+
+function money(n){
+  n = Number(n)||0;
+  return n.toLocaleString('en-US', {maximumFractionDigits:2}) + ' ج.م';
+}
+
+function currentMonthLabel(){
+  try{
+    return new Intl.DateTimeFormat('ar-EG', {month:'long', year:'numeric'}).format(new Date());
+  }catch(e){
+    return '';
+  }
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._h);
+  showToast._h = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+async function loadState(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    if(res && res.value){
+      const parsed = JSON.parse(res.value);
+      state = Object.assign(state, parsed);
+    }
+  }catch(e){
+    // no saved state yet
+  }
+  document.getElementById('salaryInput').value = state.salary || '';
+  document.getElementById('secondaryInput').value = state.secondaryBalance || '';
+  document.getElementById('monthLabel').textContent = 'إدارة مصروفات شهر ' + currentMonthLabel();
+  renderCategories();
+  renderExpenses();
+  renderArchive();
+  updateSummary();
+}
+
+async function persist(){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(state), false);
+  }catch(e){
+    showToast('تعذر حفظ البيانات، حاول مرة أخرى');
+  }
+}
+
+function renderCategories(){
+  const grid = document.getElementById('catGrid');
+  grid.innerHTML = '';
+  CATEGORIES.forEach(c=>{
+    const div = document.createElement('div');
+    div.className = 'chip' + (c.key===selectedCategory ? ' sel' : '');
+    div.innerHTML = `<span class="ic">${c.icon}</span>${c.label}`;
+    div.onclick = ()=>{ selectedCategory = c.key; renderCategories(); };
+    grid.appendChild(div);
+  });
+}
+
+function saveSettings(){
+  const salary = parseFloat(document.getElementById('salaryInput').value) || 0;
+  const secondary = parseFloat(document.getElementById('secondaryInput').value) || 0;
+  state.salary = salary;
+  state.secondaryBalance = secondary;
+  persist();
+  updateSummary();
+  showToast('تم حفظ التعديلات');
+}
+
+function addExpense(){
+  const name = document.getElementById('nameInput').value.trim();
+  const amount = parseFloat(document.getElementById('amountInput').value);
+  const account = document.getElementById('accountInput').value;
+
+  if(!name){ showToast('اكتب اسم المصروف الأول'); return; }
+  if(!amount || amount<=0){ showToast('اكتب مبلغ صحيح'); return; }
+
+  state.expenses.push({
+    id: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    name, amount, account, category: selectedCategory
+  });
+
+  document.getElementById('nameInput').value = '';
+  document.getElementById('amountInput').value = '';
+
+  persist();
+  renderExpenses();
+  updateSummary();
+  showToast('تمت إضافة المصروف');
+}
+
+function deleteExpense(id){
+  state.expenses = state.expenses.filter(e=>e.id!==id);
+  persist();
+  renderExpenses();
+  updateSummary();
+}
+
+function catInfo(key){
+  return CATEGORIES.find(c=>c.key===key) || CATEGORIES[CATEGORIES.length-1];
+}
+
+function renderExpenses(){
+  const list = document.getElementById('expenseList');
+  if(!state.expenses.length){
+    list.innerHTML = '<div class="exp-empty">لسه مفيش مصروفات مسجلة الشهر ده</div>';
+    return;
+  }
+  list.innerHTML = '';
+  state.expenses.slice().reverse().forEach(e=>{
+    const c = catInfo(e.category);
+    const accountLabel = e.account==='primary' ? 'الراتب الأساسي' : 'الحساب الثاني';
+    const row = document.createElement('div');
+    row.className = 'exp-item';
+    row.innerHTML = `
+      <div class="exp-ic">${c.icon}</div>
+      <div class="exp-mid">
+        <div class="exp-name">${escapeHtml(e.name)}</div>
+        <div class="exp-meta">${c.label} · ${accountLabel}</div>
+      </div>
+      <div class="exp-amt">${money(e.amount)}</div>
+      <button class="exp-del" title="حذف">✕</button>
+    `;
+    row.querySelector('.exp-del').onclick = ()=>deleteExpense(e.id);
+    list.appendChild(row);
+  });
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function updateSummary(){
+  const spentPrimary = state.expenses.filter(e=>e.account==='primary').reduce((s,e)=>s+Number(e.amount),0);
+  const spentSecondary = state.expenses.filter(e=>e.account==='secondary').reduce((s,e)=>s+Number(e.amount),0);
+
+  const remainPrimary = (state.salary||0) - spentPrimary;
+  const remainSecondary = (state.secondaryBalance||0) - spentSecondary;
+
+  const rp = document.getElementById('remainPrimary');
+  rp.textContent = money(remainPrimary);
+  rp.className = 'amt ' + (remainPrimary<0 ? 'neg':'pos');
+
+  const rs = document.getElementById('remainSecondary');
+  rs.textContent = money(remainSecondary);
+  rs.className = 'amt ' + (remainSecondary<0 ? 'neg':'pos');
+
+  const pctP = state.salary>0 ? Math.max(0, Math.min(100, (remainPrimary/state.salary)*100)) : 0;
+  const pctS = state.secondaryBalance>0 ? Math.max(0, Math.min(100, (remainSecondary/state.secondaryBalance)*100)) : 0;
+  document.getElementById('barPrimary').style.width = pctP + '%';
+  document.getElementById('barSecondary').style.width = pctS + '%';
+}
+
+function endMonth(){
+  if(!state.expenses.length){
+    showToast('مفيش مصروفات مسجلة عشان تتأرشف');
+    return;
+  }
+  if(!confirm('هل تريد إنهاء الشهر الحالي وترحيله للأرشيف؟ سيتم مسح سجل المصروفات الحالي وبدء شهر جديد.')) return;
+
+  state.archive.unshift({
+    label: currentMonthLabel(),
+    salary: state.salary,
+    secondaryBalance: state.secondaryBalance,
+    expenses: state.expenses,
+    savedAt: new Date().toISOString()
+  });
+  state.expenses = [];
+  persist();
+  renderExpenses();
+  renderArchive();
+  updateSummary();
+  showToast('تم ترحيل الشهر للأرشيف');
+}
+
+function renderArchive(){
+  const list = document.getElementById('archiveList');
+  if(!state.archive.length){
+    list.innerHTML = '<div class="exp-empty">لسه مفيش شهور متأرشفة</div>';
+    return;
+  }
+  list.innerHTML = '';
+  state.archive.forEach((m, idx)=>{
+    const total = m.expenses.reduce((s,e)=>s+Number(e.amount),0);
+    const item = document.createElement('div');
+    item.className = 'arch-item';
+    item.innerHTML = `
+      <div class="arch-head">
+        <div>
+          <div class="m">${m.label}</div>
+          <div class="t">${m.expenses.length} مصروف · إجمالي ${money(total)}</div>
+        </div>
+        <div style="color:var(--muted)">▾</div>
+      </div>
+      <div class="arch-body" id="arch-body-${idx}">
+        ${m.expenses.map(e=>{
+          const c = catInfo(e.category);
+          const accountLabel = e.account==='primary' ? 'الراتب الأساسي' : 'الحساب الثاني';
+          return `<div class="arch-row"><span>${c.icon} ${escapeHtml(e.name)} <span style="color:var(--muted)">(${accountLabel})</span></span><span>${money(e.amount)}</span></div>`;
+        }).join('')}
+      </div>
+    `;
+    item.querySelector('.arch-head').onclick = ()=>{
+      document.getElementById(`arch-body-${idx}`).classList.toggle('open');
+    };
+    list.appendChild(item);
+  });
+}
+
+loadState();
+</script>
+</body>
+</html>
